@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17251c" />
+    <title>Summer Wrench — build your first car</title>
+  </head>
+  <body>
+    <div id="game">
+      <div id="world"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">SW</div>
+          <div><strong>SUMMER WRENCH</strong><small>COUNTRYSIDE, 1991</small></div>
+        </div>
+        <div class="day-card">
+          <span class="sun-icon">☀</span>
+          <div><strong id="weekday">MONDAY</strong><small id="clock">10:24 AM · 22°C</small></div>
+        </div>
+        <div class="money-card"><span>POCKET MONEY</span><strong id="money">$ 450</strong></div>
+      </header>
+
+      <aside class="objective-card">
+        <div class="section-label"><span class="status-dot"></span> YOUR FIRST PROJECT</div>
+        <h1>Get it running.</h1>
+        <p>Find the parts and wrench in the garage, then fit and fasten everything on the project car.</p>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div class="progress-copy"><span id="part-count">0 / 10 PARTS INSTALLED</span><span id="progress-percent">0%</span></div>
+        <div class="part-list" id="part-list"></div>
+        <div class="tool-status" id="tool-status">WRENCH · NEEDED AT TOOLBOX</div>
+      </aside>
+
+      <aside class="needs-card">
+        <div class="section-label"><span class="status-dot"></span> LOOK AFTER YOURSELF</div>
+        <div class="need-row"><span>HUNGER</span><div class="need-meter"><i id="hunger-fill"></i></div><b id="hunger-value">82%</b></div>
+        <div class="need-row"><span>THIRST</span><div class="need-meter"><i id="thirst-fill"></i></div><b id="thirst-value">70%</b></div>
+        <div class="need-row"><span>ENERGY</span><div class="need-meter"><i id="energy-fill"></i></div><b id="energy-value">100%</b></div>
+        <div class="supplies"><span id="food-stock">FOOD · 0</span><span id="drink-stock">DRINK · 0</span></div>
+      </aside>
+
+      <div class="location-tag" id="location-tag"><span class="location-pin">⌖</span> <span id="location-name">HOME</span></div>
+      <div class="crosshair"><i></i><i></i></div>
+      <div class="interact-prompt" id="interact-prompt">
+        <kbd>E</kbd><span id="prompt-text">Look around to get started</span>
+      </div>
+
+      <div class="bottom-left">
+        <div class="controls-hint">
+          <span><kbd>WASD</kbd> MOVE</span><span><kbd>SHIFT</kbd> RUN</span><span><kbd>E</kbd> USE / WRENCH</span>
+          <span><kbd>Q</kbd> EAT</span><span><kbd>C</kbd> DRINK</span><span><kbd>F/G</kbd> SHOP</span>
+        </div>
+        <div class="map-card">
+          <div class="map-heading">YOUR NEIGHBOURHOOD <span>N ↑</span></div>
+          <div class="map">
+            <canvas id="map-canvas" width="560" height="240" aria-label="Map of the homestead, garage, market, and roads"></canvas>
+            <div class="map-player"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="start-hint" id="start-hint"><span class="mouse-icon">↖</span> CLICK TO LOOK AROUND</div>
+      <div class="built-banner" id="built-banner">
+        <span class="banner-icon">✦</span><div><strong>SHE LIVES!</strong><small>Your car is road-ready. Walk up and press E to take the wheel.</small></div>
+      </div>
+      <div class="drive-hud" id="drive-hud"><strong>TEST DRIVE <span id="engine-state">ENGINE OFF</span></strong><span>R ignition · WASD drive · SPACE brake · H lights · E exit</span><span id="speed-readout">0 km/h</span><span id="fuel-readout">FUEL · 32 L</span><span id="odometer-readout">ODO · 00000.0 KM</span></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
